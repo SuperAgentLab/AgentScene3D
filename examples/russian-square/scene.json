@@ -1,0 +1,102 @@
+{
+ "name": "russian-square",
+ "mods": [
+  "shell",
+  "church",
+  "props"
+ ],
+ "exposure": 0.45,
+ "look": "AgX - Medium High Contrast",
+ "light": {
+  "sun": [
+   226,
+   18,
+   9,
+   [
+    1,
+    0.7,
+    0.43
+   ],
+   0.6
+  ],
+  "sky": {
+   "hdri": "stierberg_sunrise",
+   "rot": "sun",
+   "see": 1,
+   "fill": 1.05,
+   "cap": 6,
+   "fillcol": [
+    0.6,
+    0.68,
+    0.82
+   ]
+  }
+ },
+ "cams": [
+  {
+   "name": "hero",
+   "p": [
+    -15.5,
+    -17.2,
+    1.7
+   ],
+   "look": [
+    -1.5,
+    20,
+    11
+   ],
+   "lens": 22.5,
+   "level": true,
+   "ref": "street"
+  },
+  {
+   "name": "front",
+   "p": [
+    8.5,
+    -20,
+    1.7
+   ],
+   "look": [
+    -1.5,
+    20,
+    12
+   ],
+   "lens": 26,
+   "level": true,
+   "ref": "church"
+  },
+  {
+   "name": "reverse",
+   "p": [
+    11.8,
+    8.6,
+    2.0
+   ],
+   "look": [
+    -14,
+    -12,
+    4.2
+   ],
+   "lens": 22,
+   "level": true,
+   "ref": "street"
+  },
+  {
+   "name": "detail",
+   "p": [
+    -7.6,
+    -15.2,
+    1.5
+   ],
+   "look": [
+    -11.6,
+    -8.5,
+    1.2
+   ],
+   "lens": 32,
+   "fstop": 2.8,
+   "ref": "street",
+   "ev": 0.3
+  }
+ ]
+}

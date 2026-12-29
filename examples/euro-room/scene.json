@@ -1,0 +1,130 @@
+{
+ "name": "euro-room",
+ "mods": [
+  "shell",
+  "joinery",
+  "furniture",
+  "props"
+ ],
+ "exposure": 2.4,
+ "look": "AgX - Medium High Contrast",
+ "light": {
+  "sun": [
+   238,
+   31,
+   26,
+   [
+    1,
+    0.88,
+    0.74
+   ],
+   0.9
+  ],
+  "sky": {
+   "hdri": "urban_street_04",
+   "rot": 60,
+   "see": 1.9,
+   "fill": 5,
+   "cap": 5
+  },
+  "portals": [
+   [
+    "PORTAL_1",
+    [
+     -0.36,
+     1.55,
+     1.44
+    ],
+    [
+     0,
+     -1.5708,
+     0
+    ],
+    2.63,
+    1.2
+   ],
+   [
+    "PORTAL_2",
+    [
+     -0.36,
+     4.0,
+     1.44
+    ],
+    [
+     0,
+     -1.5708,
+     0
+    ],
+    2.63,
+    1.2
+   ]
+  ]
+ },
+ "cams": [
+  {
+   "name": "hero",
+   "p": [
+    6.75,
+    0.3,
+    1.38
+   ],
+   "look": [
+    2.6,
+    4.6,
+    1.12
+   ],
+   "lens": 23,
+   "level": true,
+   "ref": "room"
+  },
+  {
+   "name": "front",
+   "p": [
+    3.6,
+    0.12,
+    1.45
+   ],
+   "look": [
+    3.6,
+    5.2,
+    1.4
+   ],
+   "lens": 21,
+   "level": true,
+   "ref": "room"
+  },
+  {
+   "name": "reverse",
+   "p": [
+    6.55,
+    4.9,
+    1.4
+   ],
+   "look": [
+    2.4,
+    0.8,
+    1.1
+   ],
+   "lens": 23,
+   "level": true,
+   "ref": "room"
+  },
+  {
+   "name": "detail",
+   "p": [
+    4.75,
+    3.95,
+    1.12
+   ],
+   "look": [
+    3.4,
+    2.6,
+    0.42
+   ],
+   "lens": 45,
+   "fstop": 4,
+   "ref": "room"
+  }
+ ],
+ "wb": 4600
+}

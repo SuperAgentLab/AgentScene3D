@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>AgentScene3D 流程</title>
+<!-- 改完重新截图：msedge --headless --hide-scrollbars --force-device-scale-factor=2 --window-size=1240,690 --screenshot=images/pipeline.png pipeline.html -->
+<style>
+  :root { --ink: #23282d; --mute: #6b737b; --line: #d9dde1; --accent: #a8482f; }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1240px; height: 690px; padding: 24px 24px; background: #fff; color: var(--ink); font: 17px/1.55 "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif; }
+  .grid { display: grid; grid-template-columns: 66px repeat(5, 1fr); column-gap: 22px; }
+  .prompt { grid-column: 2 / 7; border: 1.5px solid var(--ink); border-radius: 8px; padding: 10px 20px; margin-bottom: 20px; font-size: 19px; }
+  .prompt span { color: var(--mute); font-size: 15px; margin-right: 14px; }
+  .label { color: var(--mute); font-size: 15px; padding-top: 18px; }
+  .stage { position: relative; background: var(--ink); color: #fff; border-radius: 8px; padding: 9px 16px; font-size: 20px; font-weight: 700; }
+  .stage + .stage::before { content: ""; position: absolute; left: -17px; top: 50%; margin-top: -7px; border: 7px solid transparent; border-left: 11px solid var(--ink); }
+  .stage.loop { background: var(--accent); }
+  .cell { padding: 14px 4px 14px; border-bottom: 1px solid var(--line); }
+  .cell b { display: block; font-size: 17px; }
+  .cell p { color: var(--mute); font-size: 15px; margin-bottom: 8px; }
+  .cell p:last-child { margin-bottom: 0; }
+  .last { border-bottom: 0; }
+  code { display: block; font: 15px/1.75 Consolas, Menlo, monospace; }
+  .round { border: 1.5px solid var(--accent); border-radius: 8px; padding: 8px 10px 10px; }
+  .round div { display: flex; justify-content: space-between; font-weight: 700; }
+  .round i { font-style: normal; color: var(--accent); }
+  .round small { display: block; color: var(--accent); font-size: 15px; margin-top: 4px; }
+  img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; margin-bottom: 8px; }
+  .base { grid-column: 2 / 7; display: flex; justify-content: space-between; background: #f3f4f5; border-radius: 8px; padding: 12px 20px; font-size: 15px; }
+  .base b { margin-right: 8px; }
+</style>
+<div class="grid">
+  <div></div>
+  <div class="prompt"><span>输入</span>一个俄罗斯风格的广场</div>
+
+  <div></div>
+  <div class="stage">定方案</div>
+  <div class="stage">搭白模</div>
+  <div class="stage">材质与光</div>
+  <div class="stage loop">打磨</div>
+  <div class="stage">交付</div>
+
+  <div class="label">智能体</div>
+  <div class="cell">
+    <b>设计书</b><p>尺寸、布局、配色、机位</p>
+    <b>真照片尺子</b><p>找同类实拍，列出易漏细节</p>
+    <b>选素材</b><p>模型、贴图、天空</p>
+  </div>
+  <div class="cell">
+    <b>写建模代码</b><p>外壳、家具、摆件分模块</p>
+    <b>看图查布局</b><p>比例、间距、穿插、遮挡</p>
+  </div>
+  <div class="cell">
+    <b>做旧</b><p>水痕、磨损、掉皮、积灰</p>
+    <b>杂物</b><p>成堆放，互相遮挡</p>
+    <b>布光</b><p>一个主光，补光压低</p>
+  </div>
+  <div class="cell">
+    <div class="round">
+      <div>渲图<i>→</i>看图<i>→</i>量<i>→</i>改</div>
+      <small>↻ 至少 4 轮</small>
+    </div>
+    <p style="margin-top:12px">每轮改掉最假的三处</p>
+  </div>
+  <div class="cell">
+    <b>打包</b><p>贴图全部收进 .blend</p>
+    <b>验证</b><p>脱离素材目录再渲一遍</p>
+  </div>
+
+  <div class="label">引擎命令</div>
+  <div class="cell"><code>refs</code><code>find / get</code><code>inspect</code></div>
+  <div class="cell"><code>preview --clay</code><code>preview --top</code></div>
+  <div class="cell"><code>preview</code></div>
+  <div class="cell"><code>preview</code><code>measure</code></div>
+  <div class="cell"><code>pack</code><code>render.bat</code></div>
+
+  <div class="label">产物</div>
+  <div class="cell last"><code>DESIGN.md</code><code>refs/</code><code>assets.json</code></div>
+  <div class="cell last"><img src="images/russian-square-clay.jpg" alt=""><code>mod_*.py</code></div>
+  <div class="cell last"><code>paint.py</code><code>tex/</code><code>scene.json</code></div>
+  <div class="cell last"><code>preview/*.png</code><code>compare.jpg</code></div>
+  <div class="cell last"><img src="images/russian-square.jpg" alt=""><code>out/*.blend</code></div>
+
+  <div class="label" style="padding-top:12px">底座</div>
+  <div class="base">
+    <div><b>Blender Cycles</b>建模与渲染</div>
+    <div><b>engine/lib</b>建筑、材质、灯光、园林</div>
+    <div><b>Poly Haven</b>CC0 素材</div>
+    <div><b>Wikimedia Commons</b>参考照片</div>
+  </div>
+</div>
+</html>

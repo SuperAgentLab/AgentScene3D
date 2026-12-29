@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>AgentScene3D pipeline</title>
+<!-- Re-shoot after editing: msedge --headless --hide-scrollbars --force-device-scale-factor=2 --window-size=1240,690 --screenshot=images/pipeline.en.png pipeline.en.html -->
+<style>
+  :root { --ink: #23282d; --mute: #6b737b; --line: #d9dde1; --accent: #a8482f; }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1240px; height: 690px; padding: 24px 24px; background: #fff; color: var(--ink); font: 17px/1.55 "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+  .grid { display: grid; grid-template-columns: 66px repeat(5, minmax(0, 1fr)); column-gap: 22px; }
+  .prompt { grid-column: 2 / 7; border: 1.5px solid var(--ink); border-radius: 8px; padding: 10px 20px; margin-bottom: 20px; font-size: 19px; }
+  .prompt span { color: var(--mute); font-size: 15px; margin-right: 14px; }
+  .label { color: var(--mute); font-size: 15px; padding-top: 18px; }
+  .stage { position: relative; background: var(--ink); color: #fff; border-radius: 8px; padding: 9px 16px; font-size: 20px; font-weight: 700; }
+  .stage + .stage::before { content: ""; position: absolute; left: -17px; top: 50%; margin-top: -7px; border: 7px solid transparent; border-left: 11px solid var(--ink); }
+  .stage.loop { background: var(--accent); }
+  .cell { padding: 14px 4px 14px; border-bottom: 1px solid var(--line); }
+  .cell b { display: block; font-size: 17px; }
+  .cell p { color: var(--mute); font-size: 15px; margin-bottom: 8px; }
+  .cell p:last-child { margin-bottom: 0; }
+  .last { border-bottom: 0; }
+  code { display: block; font: 15px/1.75 Consolas, Menlo, monospace; }
+  .round { border: 1.5px solid var(--accent); border-radius: 8px; padding: 8px 10px 10px; }
+  .round div { display: flex; justify-content: space-between; font-weight: 700; font-size: 13px; line-height: 26px; }
+  .round i { font-style: normal; color: var(--accent); }
+  .round small { display: block; color: var(--accent); font-size: 15px; margin-top: 4px; }
+  img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; margin-bottom: 8px; }
+  .base { grid-column: 2 / 7; display: flex; justify-content: space-between; background: #f3f4f5; border-radius: 8px; padding: 12px 20px; font-size: 15px; }
+  .base b { margin-right: 8px; }
+</style>
+<div class="grid">
+  <div></div>
+  <div class="prompt"><span>Prompt</span>A Russian-style square</div>
+
+  <div></div>
+  <div class="stage">Plan</div>
+  <div class="stage">Clay model</div>
+  <div class="stage">Materials &amp; light</div>
+  <div class="stage loop">Refine</div>
+  <div class="stage">Deliver</div>
+
+  <div class="label">Agent</div>
+  <div class="cell">
+    <b>Design brief</b><p>Size, layout, color, cameras</p>
+    <b>Photo references</b><p>Real photos to measure by</p>
+    <b>Assets</b><p>Models, textures, sky</p>
+  </div>
+  <div class="cell">
+    <b>Modeling code</b><p>Shell, furniture, props</p>
+    <b>Layout check</b><p>Scale, spacing, overlaps</p>
+  </div>
+  <div class="cell">
+    <b>Wear</b><p>Stains, scuffs, peeling, dust</p>
+    <b>Clutter</b><p>Grouped and overlapping</p>
+    <b>Lighting</b><p>One key light, low fill</p>
+  </div>
+  <div class="cell">
+    <div class="round">
+      <div>Render<i>→</i>Look<i>→</i>Measure<i>→</i>Fix</div>
+      <small>↻ At least 4 rounds</small>
+    </div>
+    <p style="margin-top:12px">Fix the 3 fakest spots</p>
+  </div>
+  <div class="cell">
+    <b>Pack</b><p>All textures inside the .blend</p>
+    <b>Verify</b><p>Render without the cache</p>
+  </div>
+
+  <div class="label">Engine</div>
+  <div class="cell"><code>refs</code><code>find / get</code><code>inspect</code></div>
+  <div class="cell"><code>preview --clay</code><code>preview --top</code></div>
+  <div class="cell"><code>preview</code></div>
+  <div class="cell"><code>preview</code><code>measure</code></div>
+  <div class="cell"><code>pack</code><code>render.bat</code></div>
+
+  <div class="label">Output</div>
+  <div class="cell last"><code>DESIGN.md</code><code>refs/</code><code>assets.json</code></div>
+  <div class="cell last"><img src="images/russian-square-clay.jpg" alt=""><code>mod_*.py</code></div>
+  <div class="cell last"><code>paint.py</code><code>tex/</code><code>scene.json</code></div>
+  <div class="cell last"><code>preview/*.png</code><code>compare.jpg</code></div>
+  <div class="cell last"><img src="images/russian-square.jpg" alt=""><code>out/*.blend</code></div>
+
+  <div class="label" style="padding-top:12px">Built on</div>
+  <div class="base">
+    <div><b>Blender Cycles</b>modeling and rendering</div>
+    <div><b>engine/lib</b>buildings, materials, light, gardens</div>
+    <div><b>Poly Haven</b>CC0 assets</div>
+    <div><b>Wikimedia Commons</b>reference photos</div>
+  </div>
+</div>
+</html>

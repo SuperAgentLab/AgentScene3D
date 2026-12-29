@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+_assets/
+/examples/*/tex/
+/examples/*/refs/
+/examples/*/preview/
+/examples/*/out/
+*.blend
+*.blend1
